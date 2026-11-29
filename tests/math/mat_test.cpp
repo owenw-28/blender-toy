@@ -192,3 +192,24 @@ TEST(math_mat, transform_point_does_not_divide_by_w)
     m[3][3] = 2.0f;
     EXPECT_EQ((transform_point(m, float3{2.0f, 4.0f, 6.0f})), (float3{2.0f, 4.0f, 6.0f}));
 }
+
+TEST(math_mat, translate_puts_offset_in_column_3)
+{
+    EXPECT_EQ((translate(float3{5.0f, -2.0f, 3.0f})), (translate_5_m2_3));
+}
+
+TEST(math_mat, translate_moves_points_by_offset)
+{
+    const float4x4 m = translate(float3{6.0f, -1.0f, 4.0f});
+    const float3 point{-2.0f, 2.0f, -3.0f};
+
+    EXPECT_EQ((transform_point(m, point)), (float3{4.0f, 1.0f, 1.0f}));
+}
+
+TEST(math_mat, translate_does_not_move_directions)
+{
+    const float4x4 m = translate(float3{6.0f, -1.0f, 4.0f});
+    const float3 direction{-2.0f, 2.0f, -3.0f};
+
+    EXPECT_EQ((transform_direction(m, direction)), direction);
+}

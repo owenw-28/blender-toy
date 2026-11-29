@@ -1,3 +1,5 @@
+// Angles are in radians, coordinate system is right-handed
+
 #pragma once
 
 #include "math/vec.hpp"
@@ -100,6 +102,13 @@ template <typename T>
     Vec<T, 4> v_homogeneous{v.x, v.y, v.z, T(0)};
     Vec<T, 4> transformed = m * v_homogeneous;
     return {transformed.x, transformed.y, transformed.z};
+}
+
+template <typename T>
+[[nodiscard]] constexpr Mat<T, 4> translate(const Vec<T, 3>& offset) {
+    Mat<T, 4> result = Mat<T, 4>::identity();
+    result[3] = {offset.x, offset.y, offset.z, T(1)};
+    return result;
 }
 
 using float3x3 = Mat<float, 3>;
